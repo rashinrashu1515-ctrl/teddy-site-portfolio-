@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #08080c;
+    --bg-charcoal: #12121b;
+    --accent-purple: #8b5cf6;
+    --accent-violet: #b58aff;
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #08080c;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #08080c;
+    color: #ffffff;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.42);
+    color: #ffffff;
+  }
+}
+
+/* Editorial Swiss grid background overlay */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+/* Subtle film grain texture */
+.noise-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  opacity: 0.45;
+}
+
+/* Gradient headline accent */
+.text-gradient {
+  background: linear-gradient(120deg, #ffffff 10%, #b58aff 50%, #60a5fa 82%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 52%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass card style */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(20, 20, 31, 0.78) 0%, rgba(12, 12, 19, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-nav-scrolled {
+  background: rgba(8, 8, 12, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27273a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+/* Interactive cursor ring visibility */
+@media (pointer: fine) {
+  .has-custom-cursor {
+    cursor: none;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2px solid #b58aff;
+  outline-offset: 2px;
+}
+
+/* FlipText 3D character flip animation */
+.flip-text-wrapper {
+  perspective: 1000px;
+}
+
+.flip-char {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: tbt-flip-char var(--flip-duration, 2.2s) cubic-bezier(0.22, 1, 0.36, 1)
+    var(--flip-delay, 0s) var(--flip-iteration, infinite) both;
+}
+
+@keyframes tbt-flip-char {
+  0% {
+    transform: rotateX(0deg);
+  }
+  28% {
+    transform: rotateX(360deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}

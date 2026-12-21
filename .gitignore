@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Local dev enquiry records
+data/
+
+# Editor & OS
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/send-enquiry.js": {
+      "includeFiles": "public/favicon.png"
+    },
+    "api/enquiry.js": {
+      "includeFiles": "public/favicon.png"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
