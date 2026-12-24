@@ -142,6 +142,17 @@ export default function Footer() {
         {/* Copyright bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 pb-10 text-xs text-dim sm:flex-row sm:pr-32 md:pb-2 md:pr-36">
           <p>&copy; {siteConfig.copyrightYear} Tech by Teddy. All Rights Reserved.</p>
+          <p>
+            Founder –{' '}
+            <a
+              href="https://rashinportfolio.figma.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-mist transition-colors hover:text-white"
+            >
+              Rashin
+            </a>
+          </p>
           <p>Serving {siteConfig.serviceAreas.join(' • ')}</p>
         </div>
       </div>

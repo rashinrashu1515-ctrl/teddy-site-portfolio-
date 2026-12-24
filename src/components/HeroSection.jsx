@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import MagneticButton from './MagneticButton';
-import TemporalLoom from './ui/temporal-loom';
+import LightPillar from './LightPillar';
 import FlipText from './ui/flip-text';
 import { siteConfig } from '../data/siteConfig';
 
@@ -28,36 +28,48 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen overflow-hidden bg-[#030308]"
+      className="relative isolate min-h-screen overflow-hidden bg-[#030308]"
     >
-      {/* Interactive 3D Temporal Loom Background */}
-      <TemporalLoom
-        className="min-h-screen w-full"
+      {/* Interactive WebGL Light Pillar Background */}
+      <LightPillar
+        topColor="#5227FF"
+        bottomColor="#FF9FFC"
+        intensity={1}
+        glowAmount={0.002}
+        bloom={0.5}
+        pillarWidth={3}
+        pillarHeight={0.4}
+        pillarRotation={25}
+        rotationSpeed={0.3}
+        interactive
+        clickPulse
         intro={!prefersReduced}
-        zoomOnScroll={false}
-      >
-        {/* Subtle readability scrim (keeps the loom vivid on the right/center) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(95deg, rgba(8,8,12,0.82) 0%, rgba(8,8,12,0.54) 42%, rgba(8,8,12,0.10) 74%, rgba(8,8,12,0.16) 100%)',
-          }}
-        />
-        {/* Smooth fade into the obsidian Services section */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#08080C] via-[#08080C]/45 to-transparent"
-        />
-        {/* Subtle top fade behind Navbar */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#08080C]/70 to-transparent"
-        />
+        quality="high"
+        mixBlendMode="screen"
+      />
 
-        {/* Hero Editorial Content Overlay (pointer-events-none so mouse interacts with the loom) */}
-        <div className="pointer-events-none relative flex min-h-screen flex-col justify-center px-5 pt-24 pb-24 sm:px-8 sm:pt-28 sm:pb-24 lg:px-10">
+      {/* Subtle readability scrim (keeps the pillar vivid on the right/center) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(95deg, rgba(8,8,12,0.82) 0%, rgba(8,8,12,0.54) 42%, rgba(8,8,12,0.10) 74%, rgba(8,8,12,0.16) 100%)',
+        }}
+      />
+      {/* Smooth fade into the obsidian Services section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#08080C] via-[#08080C]/45 to-transparent"
+      />
+      {/* Subtle top fade behind Navbar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#08080C]/70 to-transparent"
+      />
+
+      {/* Hero Editorial Content Overlay (pointer-events-none so mouse interacts with the pillar) */}
+      <div className="pointer-events-none relative z-10 flex min-h-screen flex-col justify-center px-5 pt-24 pb-24 sm:px-8 sm:pt-28 sm:pb-24 lg:px-10">
           <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7 xl:col-span-7">
               {/* Availability Badge */}
@@ -156,7 +168,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Bottom-Right Scroll Indicator aligned with TemporalLoom's bottom-left controls */}
+          {/* Bottom-Right Scroll Indicator */}
           <button
             type="button"
             onClick={() => scrollTo('services')}
@@ -172,8 +184,7 @@ export default function HeroSection() {
               />
             </span>
           </button>
-        </div>
-      </TemporalLoom>
+      </div>
     </section>
   );
 }
